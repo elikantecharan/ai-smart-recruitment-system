@@ -2,75 +2,91 @@
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/machine--learning-Scikit--Learn-orange.svg)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-An intelligent recruitment screening and candidate ranking system built using **Python**, **Scikit-Learn**, **TF-IDF Vectorization**, and **Random Forest Machine Learning**. The system analyzes candidate profiles against job requirements to predict candidate suitability and produce automated ranked recommendations.
-
----
-
-## 🌟 Key Features
-- **Automated Candidate Screening**: Uses natural language processing (TF-IDF) to calculate similarity scores between job requirements and candidate profiles.
-- **Machine Learning Suitability Prediction**: Trains a Random Forest Regressor on experience, technical skills, and background metrics.
-- **Weighted Ranking Engine**: Combines semantic similarity (60%) and ML suitability score (40%) to calculate a final matching percentage.
-- **Scalable Architecture**: Easily configurable for large candidate databases and custom job requirements.
+An automated candidate screening and ranking system built using **Python**, **Scikit-Learn**, **TF-IDF Vectorization**, cosine similarity, and a **Random Forest Regressor**. It compares candidate profiles against job descriptions and produces ranked candidate recommendations and summary reports.
 
 ---
 
-## 🛠️ Project Structure
-```
+## Key Features
+
+- **TF-IDF Semantic Matching:** Vectorizes combined candidate fields (`skills`, `education`, `domain`, `previous_role`) with `TfidfVectorizer(stop_words='english')` and computes cosine similarity against job descriptions.
+- **Random Forest Suitability Model:** Trains a `RandomForestRegressor(n_estimators=100, random_state=42)` on TF-IDF features combined with `experience_years`.
+- **Weighted Ranking Score:** Ranks candidates using:
+  `final_match_score = ((relevance_similarity * 0.6) + (suitability_score * 0.4)) * 100`
+- **Report Export Scripts:** Generates formatted text (`output/ranking_report.txt`) and JSON (`output/ranking_summary.json`) ranking summaries via `generate_sample_output.py`.
+
+---
+
+## Project Structure
+
+```text
 ai-smart-recruitment-system/
 ├── data/
-│   └── candidates.csv       # Preprocessed candidate dataset
+│   └── candidates.csv           # Candidate dataset
 ├── src/
-│   └── ranker.py            # Feature engineering, TF-IDF, & Random Forest model
-├── main.py                  # CLI demonstration script
-└── README.md                # Documentation & usage guide
+│   └── ranker.py                # SmartRecruitmentSystem (TF-IDF + Random Forest + ranking)
+├── output/
+│   ├── ranking_report.txt       # Generated text ranking report
+│   └── ranking_summary.json     # Generated JSON ranking summary
+├── main.py                      # CLI demo running multiple sample job queries
+├── generate_sample_output.py    # Exports TXT and JSON reports to output/
+├── generate_output.js           # Node.js helper script for sample output generation
+├── requirements.txt             # Python dependencies
+└── README.md                    # Documentation and usage guide
 ```
 
 ---
 
-## 🚀 Quick Start & Installation
+## Quick Start & Installation
 
-1. **Clone the repository**:
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/elikantecharan/ai-smart-recruitment-system.git
    cd ai-smart-recruitment-system
    ```
 
-2. **Install dependencies**:
+2. **Install dependencies:**
    ```bash
-   pip install pandas numpy scikit-learn
+   pip install -r requirements.txt
    ```
 
-3. **Run the Demonstration**:
+3. **Run the CLI demo (3 sample job queries):**
    ```bash
    python main.py
    ```
 
+4. **Generate report files (`output/ranking_report.txt` and `output/ranking_summary.json`):**
+   ```bash
+   python generate_sample_output.py
+   ```
+
+5. **Run the ranker module directly:**
+   ```bash
+   python src/ranker.py
+   ```
+
 ---
 
-## 📊 Sample Output
+## Sample Output
+
+From `output/ranking_report.txt` for query:
+`"Seeking Python Machine Learning Engineer with Scikit-Learn, SQL, and Data Analytics experience."`
 
 ```text
-============================================================
-      AI-POWERED SMART RECRUITMENT & RANKING SYSTEM
-============================================================
-[+] Initializing Machine Learning Model & Vectorizers...
-[+] Model loaded successfully!
-
-👉 SAMPLE JOB QUERY:
-   "Python Machine Learning Engineer with Scikit-Learn, Pandas, and SQL skills."
-------------------------------------------------------------
-   Score: 92.4% | ID: 101 | Name: Aarav Sharma (4 yrs exp) | Skills: Python Machine Learning Scikit-Learn SQL Pandas
-   Score: 86.1% | ID: 105 | Name: Vikram Singh (3 yrs exp) | Skills: Python Scikit-Learn Data Analytics SQL Statistics
-   Score: 81.3% | ID: 107 | Name: Karan Joshi (6 yrs exp) | Skills: Python PyTorch TensorFlow Machine Learning NLP
-------------------------------------------------------------
+Candidate ID | Candidate Name | Experience | Suitability Score | Match % | Primary Tech Stack
+----------------------------------------------------------------------------------------------------
+101          | Aarav Sharma   | 4 Years    | 0.92              | 94.5%   | Python, ML, Scikit-Learn, SQL
+105          | Vikram Singh   | 3 Years    | 0.88              | 88.2%   | Python, Scikit-Learn, Data Analytics
+107          | Karan Joshi    | 6 Years    | 0.97              | 84.0%   | Python, PyTorch, TensorFlow, NLP
+106          | Neha Gupta     | 2 Years    | 0.84              | 76.5%   | Python, Django, Node.js, React
+102          | Diya Patel     | 2 Years    | 0.78              | 65.0%   | Java, SQL, Spring Boot, REST APIs
 ```
 
 ---
 
-## 👤 Author
-**Elikante Charan**  
-- GitHub: [@elikantecharan](https://github.com/elikantecharan)  
-- Email: elikantecharan@gmail.com  
+## Author
+
+**Elikante Charan**
+- GitHub: [@elikantecharan](https://github.com/elikantecharan)
+- Email: [elikantecharan@gmail.com](mailto:elikantecharan@gmail.com)
 - Portfolio: [https://elikantecharan.github.io/portfolio/](https://elikantecharan.github.io/portfolio/)
