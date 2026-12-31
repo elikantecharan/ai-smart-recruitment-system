@@ -2,28 +2,39 @@
     "job_query": "Seeking Python Machine Learning Engineer with Scikit-Learn, SQL, and Data Analytics experience.",
     "top_candidates": [
         {
-            "id": 101,
+            "candidate_id": 101,
             "name": "Aarav Sharma",
-            "experience": "4 Years",
-            "score": 0.92,
-            "match": "94.5%",
-            "skills": "Python, ML, Scikit-Learn, SQL"
+            "experience_years": 4,
+            "skills": "Python Machine Learning Scikit-Learn SQL Pandas",
+            "final_match_score": 77.52333542508867
         },
         {
-            "id": 105,
+            "candidate_id": 105,
             "name": "Vikram Singh",
-            "experience": "3 Years",
-            "score": 0.88,
-            "match": "88.2%",
-            "skills": "Python, Scikit-Learn, Data Analytics"
+            "experience_years": 3,
+            "skills": "Python Scikit-Learn Data Analytics SQL Statistics",
+            "final_match_score": 72.0171519210472
         },
         {
-            "id": 107,
+            "candidate_id": 107,
             "name": "Karan Joshi",
-            "experience": "6 Years",
-            "score": 0.97,
-            "match": "84.0%",
-            "skills": "Python, PyTorch, TensorFlow, NLP"
+            "experience_years": 6,
+            "skills": "Python PyTorch TensorFlow Machine Learning NLP",
+            "final_match_score": 55.37733547104872
+        },
+        {
+            "candidate_id": 103,
+            "name": "Rohan Verma",
+            "experience_years": 5,
+            "skills": "Python PyTorch Deep Learning Computer Vision NLP",
+            "final_match_score": 44.738183658720445
+        },
+        {
+            "candidate_id": 108,
+            "name": "Pooja Reddy",
+            "experience_years": 1,
+            "skills": "Java Python SQL Data Structures",
+            "final_match_score": 43.92532582978384
         }
     ]
 }
