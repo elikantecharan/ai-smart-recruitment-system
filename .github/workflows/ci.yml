@@ -19,6 +19,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
       - name: Smoke test CLI
         run: python main.py --top 3 --breakdown
